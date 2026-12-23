@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thunderdome: Who Would You Root For?</title>
+<meta property="og:title" content="Thunderdome: Who Would You Root For?">
+<meta property="og:description" content="Head-to-head matchups. Pick who you root for. Anonymous. About 2 minutes.">
+<link href="https://fonts.googleapis.com/css2?family=Graduate&family=Oswald:wght@500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{--gold:#ffc53d;--red:#e4252f;--navy:#071225;--chalk:#f4f1e8}
+  html,body{margin:0;min-height:100%}
+  body{color:var(--chalk);font-family:Inter,system-ui,sans-serif;background:var(--navy);overflow-x:hidden}
+  .stadium{position:fixed;inset:0;z-index:-1;
+    background:
+      radial-gradient(ellipse 60% 35% at 12% 0%,rgba(255,244,200,.55),rgba(255,244,200,0) 70%),
+      radial-gradient(ellipse 60% 35% at 88% 0%,rgba(255,244,200,.55),rgba(255,244,200,0) 70%),
+      radial-gradient(ellipse 90% 60% at 50% 115%,#1f8a45 0%,#0f4d26 45%,rgba(7,18,37,0) 75%),
+      linear-gradient(180deg,#0a1a38 0%,#071225 55%,#061a10 100%)}
+  .stadium:after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;
+    background:repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 3px,transparent 3px 12.5%);
+    -webkit-mask:linear-gradient(180deg,transparent,#000 60%);mask:linear-gradient(180deg,transparent,#000 60%)}
+  .beam{position:fixed;top:-10%;width:40vw;height:120vh;z-index:-1;pointer-events:none;
+    background:linear-gradient(180deg,rgba(255,250,220,.16),rgba(255,250,220,0) 70%);filter:blur(8px)}
+  .beam.l{left:-6vw;transform:rotate(-18deg);transform-origin:top}
+  .beam.r{right:-6vw;transform:rotate(18deg);transform-origin:top}
+  .wrap{max-width:540px;margin:0 auto;padding:20px 16px 40px}
+  .kicker{font-family:Oswald,sans-serif;font-weight:700;letter-spacing:4px;color:var(--gold);font-size:13px;text-transform:uppercase}
+  h1{font-family:Graduate,Oswald,sans-serif;font-size:40px;line-height:1.02;margin:8px 0 10px;text-transform:uppercase;
+    color:#fff;text-shadow:0 3px 0 var(--red),0 6px 0 #6b0d12,0 0 40px rgba(255,197,61,.45)}
+  .chyron{display:flex;align-items:center;gap:8px;margin:2px 0 14px;font-family:Oswald,sans-serif;font-weight:700;
+    text-transform:uppercase;letter-spacing:2px;font-size:13px;flex-wrap:wrap}
+  .chyron span{background:var(--red);color:#fff;padding:4px 8px;border-radius:4px}
+  .chyron em{font-style:normal;color:#c9d3e6}
+  p{line-height:1.5;color:#dfe5f0}
+  .rules{background:rgba(7,18,37,.8);border:2px solid rgba(255,197,61,.5);border-radius:14px;padding:14px 16px;margin:16px 0}
+  .rules b{color:var(--gold);font-family:Oswald,sans-serif;letter-spacing:1px;text-transform:uppercase}
+  select{width:100%;padding:14px;border-radius:12px;background:#0d1d3b;color:#fff;border:2px solid #2b4a82;font-size:16px}
+  .btn{display:block;width:100%;padding:16px;border:0;border-radius:12px;font-family:Graduate,Oswald,sans-serif;
+    font-size:20px;letter-spacing:1px;text-transform:uppercase;color:#1b0f00;cursor:pointer;
+    background:linear-gradient(180deg,#ffe08a,var(--gold) 55%,#e09a00);box-shadow:0 5px 0 #8a5a00,0 10px 30px rgba(255,197,61,.35)}
+  .btn:disabled{opacity:.35;box-shadow:none;cursor:default}
+  .board{background:#05080f;border:3px solid #2a2f3a;border-radius:12px;padding:10px 12px;margin-bottom:16px;
+    box-shadow:inset 0 0 20px rgba(0,0,0,.8),0 8px 24px rgba(0,0,0,.5)}
+  .board .top{display:flex;justify-content:space-between;font-family:Oswald,sans-serif;font-weight:700;letter-spacing:2px;
+    font-size:12px;color:#ff9b2e;text-transform:uppercase}
+  .board .q{font-family:Graduate,Oswald,sans-serif;font-size:22px;line-height:1.15;color:#fff;margin:6px 0 2px;text-transform:uppercase}
+  .board .q b{color:var(--gold);font-weight:400}
+  .field{position:relative;height:26px;border-radius:6px;margin:10px 0 2px;overflow:hidden;
+    background:repeating-linear-gradient(90deg,#16733a 0 10%,#13652f 10% 20%);border:2px solid rgba(255,255,255,.7)}
+  .field:before,.field:after{content:"";position:absolute;top:0;bottom:0;width:8%;background:var(--red)}
+  .field:before{left:0}.field:after{right:0;background:#1d3f8f}
+  .ball{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:16px;transition:left .3s ease-out}
+  .team{display:block;width:100%;text-align:left;cursor:pointer;border-radius:16px;padding:22px 18px;color:#fff;font:inherit;
+    border:3px solid rgba(255,255,255,.18);transition:transform .12s,border-color .12s,box-shadow .12s;min-height:118px}
+  .team.home{background:linear-gradient(135deg,#8f1119,#4a0a0f)}
+  .team.away{background:linear-gradient(135deg,#183d8f,#0a1d47)}
+  .team:active{transform:scale(.98)}
+  .team .nm{font-family:Oswald,sans-serif;font-weight:700;font-size:26px;line-height:1.1;text-transform:uppercase;letter-spacing:.5px;overflow-wrap:anywhere}
+  .team .hd{color:rgba(255,255,255,.7);font-size:14px;margin-top:6px}
+  .team.picked{border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,197,61,.35),0 0 30px rgba(255,197,61,.5);transform:scale(1.02)}
+  .team.faded{opacity:.35}
+  .vs{display:flex;align-items:center;justify-content:center;margin:-14px 0;position:relative;z-index:2;pointer-events:none}
+  .vs span{font-family:Graduate,Oswald,sans-serif;font-size:22px;background:var(--gold);color:#1b0f00;width:58px;height:58px;
+    border-radius:50%;display:flex;align-items:center;justify-content:center;border:4px solid var(--navy);box-shadow:0 0 24px rgba(255,197,61,.6)}
+  .under{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:13px;color:#93a3c2}
+  .link{background:none;border:0;color:#c9d3e6;text-decoration:underline;font:inherit;cursor:pointer;padding:8px 0}
+  .link:disabled{opacity:.3;cursor:default}
+  .center{text-align:center}
+  .big{font-size:72px;margin:34px 0 0;filter:drop-shadow(0 0 20px rgba(255,197,61,.6))}
+  .err{color:#ff9a9a;font-size:14px;margin-top:10px}
+  @keyframes pop{0%{transform:scale(.7);opacity:0}70%{transform:scale(1.05)}100%{transform:scale(1);opacity:1}}
+  .pop{animation:pop .35s ease-out both}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="stadium"></div><div class="beam l"></div><div class="beam r"></div>
+<div class="wrap" id="app"></div>
+<script>
+{
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbyPzqRaJiXeNYCZZ1a15kObmCmrUdfpXD6rhclwRYNaPsuLakHF1zJBxHWJadUmm3r-Gw/exec";
+const PER_VOTER = 40;
+const MANAGERS = [{"team": "Dave&Busting", "handle": "LargeAquaticBird", "label": "Dave&Busting (LargeAquaticBird)"}, {"team": "Studs Ranch", "handle": "jphed", "label": "Studs Ranch (jphed)"}, {"team": "18.9", "handle": "gberkshire", "label": "18.9 (gberkshire)"}, {"team": "Corona Del Mar Sea Kings", "handle": "ericloeb", "label": "Corona Del Mar Sea Kings (ericloeb)"}, {"team": "MY LEAGUE", "handle": "mmancini24", "label": "MY LEAGUE (mmancini24)"}, {"team": "Seahawk Tuna", "handle": "duffmanduffman", "label": "Seahawk Tuna (duffmanduffman)"}, {"team": "The Thirsty Horse", "handle": "Longfingers", "label": "The Thirsty Horse (Longfingers)"}, {"team": "Only Way Out is Thru", "handle": "antoniobong", "label": "Only Way Out is Thru (antoniobong)"}, {"team": "Honeydripperz", "handle": "Max2345", "label": "Honeydripperz (Max2345)"}, {"team": "Juice Hogs", "handle": "MikeAgosta", "label": "Juice Hogs (MikeAgosta)"}, {"team": "Tank Commander", "handle": "gvanders", "label": "Tank Commander (gvanders)"}, {"team": "Nixotine Addiction", "handle": "Adobrich", "label": "Nixotine Addiction (Adobrich)"}, {"team": "Commish B. Gulpin Myballs", "handle": "bwalnutz", "label": "Commish B. Gulpin Myballs (bwalnutz)"}, {"team": "rising suns", "handle": "chrislaske", "label": "rising suns (chrislaske)"}, {"team": "WOOD CHOPPERS", "handle": "666bk", "label": "WOOD CHOPPERS (666bk)"}, {"team": "John Wicks", "handle": "RGoodell1", "label": "John Wicks (RGoodell1)"}, {"team": "Daejon Love’s Colleagues", "handle": "jarraddelarso", "label": "Daejon Love’s Colleagues (jarraddelarso)"}, {"team": "Sugarfish Shawty", "handle": "baliminati", "label": "Sugarfish Shawty (baliminati)"}];
+const KEY = 'td_h2h_2026';
+const app = document.getElementById('app');
+let me = null, games = [], idx = 0, picks = [], ballot = '';
+
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const voted = () => { try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; } };
+const markVoted = () => { try { localStorage.setItem(KEY, '1'); } catch (e) {} };
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random()).slice(0, 13);
+
+// Pick PER_VOTER head-to-heads from all pairs of the other 17 teams,
+// keeping every team's appearances as even as possible and avoiding back-to-back repeats.
+function buildGames(meLabel) {
+  const pool = MANAGERS.filter(m => m.label !== meLabel);
+  const pairs = [];
+  for (let i = 0; i < pool.length; i++) for (let j = i + 1; j < pool.length; j++) pairs.push([pool[i], pool[j]]);
+  const cnt = {}; pool.forEach(m => cnt[m.label] = 0);
+  const out = []; let prev = [];
+  while (out.length < Math.min(PER_VOTER, pairs.length)) {
+    let best = -1, bestScore = Infinity;
+    pairs.forEach((p, k) => {
+      if (!p) return;
+      const s = cnt[p[0].label] + cnt[p[1].label] + Math.max(cnt[p[0].label], cnt[p[1].label]) * 0.5
+        + (prev.includes(p[0].label) || prev.includes(p[1].label) ? 3 : 0) + Math.random() * 0.9;
+      if (s < bestScore) { bestScore = s; best = k; }
+    });
+    let [a, b] = pairs[best]; pairs[best] = null;
+    if (Math.random() < .5) [a, b] = [b, a];
+    cnt[a.label]++; cnt[b.label]++; prev = [a.label, b.label]; out.push([a, b]);
+  }
+  return out;
+}
+
+function intro() {
+  app.innerHTML = '';
+  app.append(el('div', 'kicker', 'Live from the Thunderdome · Prime Time'));
+  app.append(el('h1', 'pop', 'Who would you root for?'));
+  const ch = el('div', 'chyron'); ch.append(el('span', null, 'Breaking')); ch.append(el('em', null, '18 managers. 1 league. Zero loyalty.')); app.append(ch);
+  app.append(el('p', null, 'The lights are on and the crowd is screaming. Two Thunderdome teams take the field at a time, and the whole league wants to know who you are pulling for.'));
+  const r = el('div', 'rules');
+  [['40 matchups.', ' Two teams. One tap. Pick who you root for when they play.'],
+   ['Go with your gut.', ' Tap fast. You can undo the last pick.'],
+   ['Sealed ballot.', ' Anonymous. About 2 minutes. No replay review.']]
+    .forEach(([b, t]) => { const d = el('div'); d.style.margin = '5px 0'; d.append(el('b', null, b)); d.append(document.createTextNode(t)); r.append(d); });
+  app.append(r);
+  if (voted()) { app.append(el('p', 'center', '🔒 Your ballot is already sealed on this phone. Results drop soon.')); return; }
+  app.append(el('p', null, 'Pick your team so you never land in your own matchup (not saved):'));
+  const sel = el('select'); sel.append(new Option('Select your team…', ''));
+  MANAGERS.forEach(m => sel.append(new Option(m.team + '  (' + m.handle + ')', m.label)));
+  app.append(sel);
+  const go = el('button', 'btn', '🏈 Take the field'); go.disabled = true; go.style.marginTop = '16px';
+  sel.onchange = () => go.disabled = !sel.value;
+  go.onclick = () => { me = sel.value; games = buildGames(me); idx = 0; picks = []; ballot = uid(); show(); };
+  app.append(go);
+}
+
+function tile(m, side) {
+  const t = el('button', 'team ' + side);
+  t.append(el('div', 'nm', m.team)); t.append(el('div', 'hd', '@' + m.handle));
+  return t;
+}
+
+let locked = false;
+function show() {
+  window.scrollTo(0, 0); locked = false;
+  const [a, b] = games[idx];
+  app.innerHTML = '';
+  const board = el('div', 'board');
+  const top = el('div', 'top'); top.append(el('span', null, 'Matchup ' + (idx + 1) + ' of ' + games.length)); top.append(el('span', null, 'Prime time')); board.append(top);
+  const q = el('div', 'q'); q.append(document.createTextNode('Who do you ')); q.append(el('b', null, 'root for')); q.append(document.createTextNode(' when these two play?'));
+  board.append(q);
+  const f = el('div', 'field'); const ball = el('div', 'ball', '🏈'); ball.style.left = (10 + idx / Math.max(1, games.length - 1) * 80) + '%'; f.append(ball); board.append(f);
+  app.append(board);
+  const ta = tile(a, 'home'), tb = tile(b, 'away');
+  const vs = el('div', 'vs'); vs.append(el('span', null, 'VS'));
+  app.append(ta, vs, tb);
+  const choose = (w, tw, tl) => {
+    if (locked) return; locked = true;
+    tw.classList.add('picked'); tl.classList.add('faded');
+    picks[idx] = { a: a.label, b: b.label, w: w.label };
+    setTimeout(() => { if (idx < games.length - 1) { idx++; show(); } else submit(); }, 260);
+  };
+  ta.onclick = () => choose(a, ta, tb);
+  tb.onclick = () => choose(b, tb, ta);
+  const under = el('div', 'under');
+  const undo = el('button', 'link', '↩ Undo last pick'); undo.disabled = idx === 0;
+  undo.onclick = () => { if (idx > 0) { idx--; picks.length = idx; show(); } };
+  under.append(undo); under.append(el('span', null, Math.round(idx / games.length * 100) + '% to the end zone'));
+  app.append(under);
+}
+
+async function send(body) {
+  try {
+    const r = await fetch(ENDPOINT, { method: 'POST', credentials: 'omit', redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body });
+    const j = await r.json();
+    if (!j.ok) throw new Error(j.error || 'Rejected');
+    return true;
+  } catch (e) {
+    if (e.message && !/fetch|network|json|Unexpected|Load failed/i.test(e.message)) throw e;
+    // Fallback: fire-and-forget (server ignores duplicate ballots).
+    await fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body });
+    return true;
+  }
+}
+
+async function submit() {
+  app.innerHTML = '';
+  app.append(el('div', 'center big pop', '🏈'));
+  app.append(el('h1', 'center', 'Reviewing the play…'));
+  const body = JSON.stringify({ v: 2, ballot, picks });
+  try { await send(body); markVoted(); done(); }
+  catch (err) {
+    app.innerHTML = '';
+    app.append(el('h1', 'center', 'Flag on the play'));
+    app.append(el('p', 'center err', 'Your picks did not send: ' + (err && err.message || err)));
+    const again = el('button', 'btn', 'Run it back (try again)'); again.onclick = submit; app.append(again);
+  }
+}
+
+function done() {
+  app.innerHTML = '';
+  app.append(el('div', 'center big pop', '🏆'));
+  app.append(el('h1', 'center pop', 'Touchdown!'));
+  app.append(el('p', 'center', 'Ballot sealed. The commissioner is reviewing the tape. Somebody in this league is about to find out the whole stadium is rooting against them.'));
+}
+
+intro();
+}
+</script>
+</body>
+</html>
